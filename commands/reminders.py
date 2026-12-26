@@ -17,11 +17,15 @@ _DUR_RE = re.compile(r"(\d+)([smhd])")
 
 
 def parse_duration(s: str) -> int:
-    matches = _DUR_RE.findall(s.lower())
-    if not matches:
+    raw = s.strip().lower()
+    matches = _DUR_RE.findall(raw)
+    if not matches or "".join(n + u for n, u in matches) != raw.replace(" ", ""):
         raise ValueError(f"could not parse duration '{s}' (use 30s/5m/2h/1d combos)")
     mult = {"s": 1, "m": 60, "h": 3600, "d": 86400}
-    return sum(int(n) * mult[u] for n, u in matches)
+    total = sum(int(n) * mult[u] for n, u in matches)
+    if total <= 0:
+        raise ValueError("duration must be positive")
+    return total
 
 
 def fmt_remaining(secs: int) -> str:

@@ -256,6 +256,13 @@ def _print_help() -> None:
     print(border)
 
 
+def _parse_id(value: str, label: str) -> int:
+    try:
+        return int(value)
+    except ValueError:
+        raise ValueError(f"{label} must be a number") from None
+
+
 class CLI:
     def __init__(self, client: discord.Client, handler, save_token: Callable[[str], None]):
         self.client = client
@@ -298,11 +305,11 @@ class CLI:
         if cmd == "channels":
             if not args:
                 error("usage: channels <gid>"); return
-            self._list_channels(int(args[0])); return
+            self._list_channels(_parse_id(args[0], "server id")); return
         if cmd == "enter":
             if not args:
                 error("usage: enter <gid>"); return
-            g = self.client.get_guild(int(args[0]))
+            g = self.client.get_guild(_parse_id(args[0], "server id"))
             if not g:
                 error("server not found")
             else:
@@ -315,7 +322,7 @@ class CLI:
         if cmd == "watch":
             if not args:
                 error("usage: watch <ch_id>"); return
-            self.channel_viewer.channel_id = int(args[0])
+            self.channel_viewer.channel_id = _parse_id(args[0], "channel id")
             self.channel_viewer.watching = True
             success(f"watching channel {args[0]}"); return
         if cmd == "unwatch":

@@ -40,10 +40,11 @@ async def note(handler: "CommandHandler", args: list[str]) -> None:
     elif sub == "list":
         if rest:
             tag = rest[0].lstrip("#")
+            escaped = tag.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
             rows = db().execute(
                 "SELECT id, content, tags, created_at FROM notes "
-                "WHERE ',' || tags || ',' LIKE ? ORDER BY id DESC",
-                (f"%,{tag},%",),
+                "WHERE ',' || tags || ',' LIKE ? ESCAPE '\\' ORDER BY id DESC",
+                (f"%,{escaped},%",),
             ).fetchall()
         else:
             rows = db().execute(
