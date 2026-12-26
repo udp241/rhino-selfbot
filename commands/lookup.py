@@ -22,9 +22,10 @@ def _api_keys() -> dict:
         return {}
     try:
         with open(CONFIG_PATH, "r", encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
     except json.JSONDecodeError:
         return {}
+    return data if isinstance(data, dict) else {}
 
 
 async def _channel(client: discord.Client, cid: int):

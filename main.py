@@ -5,7 +5,7 @@ import signal
 import sys
 from pathlib import Path
 
-import discord
+import discord  # discord.py-self
 
 from commands.handler import CommandHandler
 from commands.cli import CLI
@@ -30,11 +30,18 @@ CONFIG_PATH = Path(__file__).parent / "config.json"
 
 def load_token() -> str:
     if CONFIG_PATH.exists():
-        with open(CONFIG_PATH, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        token = data.get("token", "").strip()
-        if token and token != "your_token_here":
-            return token
+        try:
+            with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except json.JSONDecodeError as e:
+            error(f"config.json is not valid JSON: {e}")
+            sys.exit(1)
+        if isinstance(data, dict):
+            token = data.get("token", "")
+            if isinstance(token, str):
+                token = token.strip()
+                if token and token != "your_token_here":
+                    return token
     env = os.environ.get("DISCORD_TOKEN", "").strip()
     if env:
         return env
@@ -49,9 +56,9 @@ def load_prefix() -> str:
         try:
             with open(CONFIG_PATH, "r", encoding="utf-8") as f:
                 data = json.load(f)
-            p = data.get("prefix", "").strip()
-            if p:
-                return p
+            p = data.get("prefix", "") if isinstance(data, dict) else ""
+            if isinstance(p, str) and p.strip():
+                return p.strip()
         except json.JSONDecodeError:
             pass
     return DEFAULT_PREFIX
@@ -65,6 +72,8 @@ def save_token(token: str) -> None:
                 data = json.load(f)
         except json.JSONDecodeError:
             data = {}
+    if not isinstance(data, dict):
+        data = {}
     data["token"] = token
     with open(CONFIG_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)

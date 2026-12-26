@@ -42,8 +42,8 @@ async def note(handler: "CommandHandler", args: list[str]) -> None:
             tag = rest[0].lstrip("#")
             rows = db().execute(
                 "SELECT id, content, tags, created_at FROM notes "
-                "WHERE tags LIKE ? ORDER BY id DESC",
-                (f"%{tag}%",),
+                "WHERE ',' || tags || ',' LIKE ? ORDER BY id DESC",
+                (f"%,{tag},%",),
             ).fetchall()
         else:
             rows = db().execute(
