@@ -27,6 +27,7 @@ def enable_ansi_on_windows() -> None:
     try:
         import ctypes
         kernel32 = ctypes.windll.kernel32
+        # ENABLE_VIRTUAL_TERMINAL_PROCESSING = 0x0004
         for handle_id in (-11, -12):
             handle = kernel32.GetStdHandle(handle_id)
             mode = ctypes.c_uint32()

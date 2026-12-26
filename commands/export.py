@@ -88,6 +88,7 @@ async def readall_cmd(handler: "CommandHandler", args: list[str]) -> None:
                 await target.ack()
                 return True
             except discord.RateLimited as e:
+                # discord.py-self raises RateLimited rather than auto-sleeping
                 wait = float(getattr(e, "retry_after", 1.0)) + 0.25
                 if attempt == 1:
                     await asyncio.sleep(wait)

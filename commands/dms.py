@@ -73,6 +73,7 @@ async def clean_dm(handler: "CommandHandler", args: list[str]) -> None:
     failed = 0
     last_id = before
 
+    # extra sleep between deletes to stay under the per-channel delete bucket
     PER_DELETE_SLEEP = 1.1
 
     try:
@@ -119,6 +120,7 @@ async def clean_dm(handler: "CommandHandler", args: list[str]) -> None:
                 except discord.Forbidden:
                     failed += 1
                 except discord.HTTPException as e:
+                    # discord.py-self will already have honored Retry-After
                     failed += 1
                     print(f"  delete {msg.id} failed: {e}")
                     await asyncio.sleep(2)

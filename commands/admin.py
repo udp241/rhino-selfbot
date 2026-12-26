@@ -631,6 +631,7 @@ async def changeregions(handler: "CommandHandler", args: list[str]) -> None:
     if not isinstance(ch, discord.GroupChannel):
         raise RuntimeError("must be a group DM channel")
 
+    # discord.py-self can't edit group DM call regions, so use the http Route directly
     try:
         from discord.http import Route
     except ImportError:

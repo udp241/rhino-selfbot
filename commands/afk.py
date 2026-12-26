@@ -23,6 +23,7 @@ class AFKState:
 _state = AFKState()
 
 
+# `<...>` around URLs stops Discord from unfurling link previews
 _PRESETS: dict[str, str] = {
     "clean": (
         "**afk rn**\n"
@@ -116,6 +117,7 @@ async def afk_cmd(handler: "CommandHandler", args: list[str]) -> None:
     elif sub == "msg":
         if not rest:
             raise ValueError("usage: /afk msg <message>   (use \\n for newlines)")
+        # literal \n / \t from one CLI line -> real newlines/tabs
         raw = " ".join(rest)
         msg = raw.replace("\\n", "\n").replace("\\t", "\t")
         _state.message = msg
@@ -153,6 +155,7 @@ async def maybe_auto_reply(client: discord.Client, message: discord.Message) -> 
     if now - last < _state.cooldown:
         return
 
+    # reserve the cooldown before sending, on_message handlers run concurrently
     _state.last_reply[message.author.id] = now
     try:
         await message.channel.send(_state.message)

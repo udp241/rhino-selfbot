@@ -29,6 +29,7 @@ def _split_channel(args: list[str]) -> tuple[int, list[str]]:
 async def clear_chat(handler: "CommandHandler", args: list[str]) -> None:
     cid, _ = _split_channel(args)
     ch = await _resolve_channel(handler.session, cid)
+    # Hangul filler at start+end keeps Discord from collapsing the newlines
     await ch.send("\u3164\n" + "\n" * 400 + "\u3164")
 
 
@@ -41,6 +42,7 @@ async def flood(handler: "CommandHandler", args: list[str]) -> None:
 
     ch = await _resolve_channel(handler.session, cid)
 
+    # Hangul filler at start+end keeps Discord from collapsing the newlines
     body = "\u3164\n" + ("\n" * 400) + "\u3164"
 
     for _ in range(count):
