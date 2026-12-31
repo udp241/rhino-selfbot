@@ -191,7 +191,7 @@ async def slot(handler: "CommandHandler", args: list[str]) -> None:
     else:
         result = "no match"
     ch = await _channel(handler.session, cid)
-    await ch.send(f"**{line}** — {result}")
+    await ch.send(f"**{line}** - {result}")
 
 
 async def eightball(handler: "CommandHandler", args: list[str]) -> None:

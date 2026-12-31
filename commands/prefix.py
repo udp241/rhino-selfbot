@@ -135,7 +135,7 @@ async def handle_prefix_message(
             await message.delete()
         except discord.HTTPException:
             pass
-        await _reply(message, f"`{cmd}` is CLI-only — run it from the terminal")
+        await _reply(message, f"`{cmd}` is CLI-only - run it from the terminal")
         return True
 
     if cmd == "help":
@@ -401,7 +401,7 @@ def _build_overview_text(prefix: str) -> str:
         "**Sections:**",
     ]
     for key, (title, items) in _HELP_SECTIONS.items():
-        parts.append(f"`{prefix}help {key}` — {title} ({len(items)})")
+        parts.append(f"`{prefix}help {key}` - {title} ({len(items)})")
     parts.append("")
     parts.append("-# discord.gg/icmp  •  by @rhino241")
     return "\n".join(parts)

@@ -37,8 +37,8 @@ async def delwebhook(handler: "CommandHandler", args: list[str]) -> None:
                 success(f"webhook {wh_id} deleted")
                 return
             if resp.status == 401:
-                raise RuntimeError("401 — token is invalid (already deleted?)")
+                raise RuntimeError("401 - token is invalid (already deleted?)")
             if resp.status == 404:
-                raise RuntimeError("404 — webhook not found (already deleted?)")
+                raise RuntimeError("404 - webhook not found (already deleted?)")
             body = (await resp.text())[:200]
             error(f"unexpected {resp.status}: {body}")

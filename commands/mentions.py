@@ -32,7 +32,7 @@ async def mentions_cmd(handler: "CommandHandler", args: list[str]) -> None:
         action = rest[0].lower()
         if action == "on":
             kv_set(_NOTIFY_KEY, "1")
-            success("mention notify ON — you'll get a DM when @mentioned")
+            success("mention notify ON - you'll get a DM when @mentioned")
             return
         if action == "off":
             kv_set(_NOTIFY_KEY, "0")
@@ -41,7 +41,7 @@ async def mentions_cmd(handler: "CommandHandler", args: list[str]) -> None:
         raise ValueError("usage: /mentions notify <on|off|status>")
 
     if not hasattr(client, "recent_mentions"):
-        raise RuntimeError("recent_mentions not available — your discord.py-self may be outdated")
+        raise RuntimeError("recent_mentions not available - your discord.py-self may be outdated")
 
     if sub == "list":
         limit = 25

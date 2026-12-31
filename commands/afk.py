@@ -33,7 +33,7 @@ _PRESETS: dict[str, str] = {
         "> bot server: <https://discord.gg/icmp>"
     ),
     "bullets": (
-        "**i'm afk** — drop into one of these:\n"
+        "**i'm afk** - drop into one of these:\n"
         "\n"
         "• community → <https://discord.gg/613>\n"
         "• telegram  → <https://t.me/ncahq>\n"
@@ -42,7 +42,7 @@ _PRESETS: dict[str, str] = {
         "back later."
     ),
     "minimal": (
-        "i'm afk — join the community at <https://discord.gg/613>, "
+        "i'm afk - join the community at <https://discord.gg/613>, "
         "telegram <https://t.me/ncahq>, "
         "and the bot server <https://discord.gg/icmp>"
     ),

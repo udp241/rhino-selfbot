@@ -167,7 +167,7 @@ async def fetchmembers(handler: "CommandHandler", args: list[str]) -> None:
             if seen % 100 == 0:
                 await asyncio.sleep(0.5)
     except discord.HTTPException as e:
-        print(f"fetch_members partial — error: {e}")
+        print(f"fetch_members partial - error: {e}")
 
     out_dir = Path(__file__).resolve().parent.parent / "exports"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -282,7 +282,7 @@ async def delchannels(handler: "CommandHandler", args: list[str]) -> None:
 
     was_community = await _disable_community_if_enabled(g)
     if was_community:
-        info("Community was enabled — disabled it first (and still skipping protected channels just in case)")
+        info("Community was enabled - disabled it first (and still skipping protected channels just in case)")
     protected = _protected_channel_ids(g)
 
     deleted = 0; failed = 0; skipped = 0

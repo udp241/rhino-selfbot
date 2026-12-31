@@ -73,7 +73,7 @@ async def good_cmd(handler: "CommandHandler", args: list[str]) -> None:
 
     if sub == "on":
         kv_set(_KV_ENABLED, "1")
-        success("good ON — your bad words will get edited")
+        success("good ON - your bad words will get edited")
         return
     if sub == "off":
         kv_set(_KV_ENABLED, "0")
