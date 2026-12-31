@@ -1,6 +1,6 @@
 # rhino-selfbot
 
-CLI and chat-prefix Discord selfbot built on [discord.py-self](https://github.com/dolfies/discord.py-self). Run commands from the terminal or in any channel with `$`.
+CLI and chat-prefix Discord selfbot for Windows and Linux, built on [discord.py-self](https://github.com/dolfies/discord.py-self). Run commands from the terminal or in any channel with `$`.
 
 ## install
 
