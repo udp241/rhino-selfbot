@@ -45,7 +45,7 @@ Most channel commands take `<ch_id>` as their first arg from the CLI so you don'
 
 ## commands
 
-150+ commands grouped under `help`:
+160+ commands grouped under `help`:
 
 - info: `whois`, `profile`, `tokeninfo`, `weather`, `geoip`, `mac`, `btc`/`eth`, `shorten` (tinyurl/bitly/cuttly), `qr`, `joke`, `advice`
 - message ops: `clear` (deletes your messages in DMs/groups/guilds), `archive`, `qs`, `qdel`, `typing`, `snipe`, `editall`, `hidemention`

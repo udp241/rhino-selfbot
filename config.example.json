@@ -1,0 +1,7 @@
+{
+  "token": "your_token_here",
+  "prefix": "$",
+  "openweather_key": "",
+  "bitly_key": "",
+  "cuttly_key": ""
+}
